@@ -174,3 +174,24 @@
   background: var(--fx-accent);
   color: var(--fx-ink);
 }
+
+.fx-pcard-apps {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fx-pcard-apps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--fx-surface-2);
+  color: var(--fx-ink);
+}
+.fx-pcard-apps img { border-radius: 50%; }

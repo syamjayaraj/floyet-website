@@ -1,9 +1,14 @@
+import { CMS_TIMEOUT_MS } from "./cms";
+
 export async function fetchPolicyContent(endpoint: string): Promise<string> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) return "";
 
   try {
-    const res = await fetch(`${apiUrl}${endpoint}`, { cache: "no-store" });
+    const res = await fetch(`${apiUrl}${endpoint}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
+    });
     if (!res.ok) return "";
 
     const json = await res.json();

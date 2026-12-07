@@ -3,20 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { Metadata } from "next";
+import { cmsFetch } from "../../lib/cms";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type PostResponse = { data?: any[] };
 
 async function getBlogPost(slug: string) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/posts?filters[slug][$eq]=${slug}&populate=*`,
-    {
-      cache: "no-store",
-    }
+  return cmsFetch<PostResponse>(
+    `/posts?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+    { cache: "no-store" },
   );
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch blog post");
-  }
-
-  return res.json();
 }
 
 interface BlogPostPageProps {
@@ -27,7 +23,8 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const resolvedParams = await params;
-  const { data } = await getBlogPost(resolvedParams.slug);
+  const result = await getBlogPost(resolvedParams.slug);
+  const data = result?.data;
 
   if (!data || data.length === 0) {
     return {
@@ -62,8 +59,25 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const resolvedParams = await params;
-  const { data } = await getBlogPost(resolvedParams.slug);
+  const result = await getBlogPost(resolvedParams.slug);
 
+  if (result === null) {
+    return (
+      <main id="main-content" className={styles.main}>
+        <div className={styles.container}>
+          <div className={styles.unavailable} role="status">
+            <h1>This article is taking a break</h1>
+            <p>We couldn&apos;t load it right now. Please check back in a little while.</p>
+            <Link href="/blog" className="btn-apple btn-apple-primary">
+              Back to blog
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const data = result.data;
   if (!data || data.length === 0) {
     notFound();
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CMS_TIMEOUT_MS } from "@/app/lib/cms";
 
 const DEFAULT_STATUS = {
   Website: true,
@@ -19,7 +20,10 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(`${apiUrl}/status`, { cache: "no-store" });
+    const res = await fetch(`${apiUrl}/status`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
+    });
     if (!res.ok) {
       return NextResponse.json({ data: DEFAULT_STATUS }, { status: 200 });
     }
