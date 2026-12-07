@@ -44,8 +44,13 @@ const Hero = () => {
           lines={["Engineered in the lab.", "Proven in the real world."]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
-          We build focused software for gyms, institutes, restaurants, temples
-          and households, and run it with them every day.
+          We build focused software for{" "}
+          <span className="fx-hl">gyms</span>,{" "}
+          <span className="fx-hl">institutes</span>,{" "}
+          <span className="fx-hl">restaurants</span>,{" "}
+          <span className="fx-hl">temples</span> and{" "}
+          <span className="fx-hl">households</span>, and run it with them every
+          day.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
           <ArrowButton href="/#contact">Talk to us</ArrowButton>

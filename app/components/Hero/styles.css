@@ -124,3 +124,11 @@
   .fx-hero { padding-top: 120px; }
   .fx-hero-stage { margin-top: 44px; border-radius: 20px; padding: 8px; }
 }
+
+.fx-hl {
+  color: var(--fx-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  background: linear-gradient(transparent 58%, rgba(228, 239, 99, 0.85) 58%, rgba(228, 239, 99, 0.85) 92%, transparent 92%);
+  padding: 0 2px;
+}

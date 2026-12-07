@@ -19,8 +19,6 @@ export interface ProductItem {
   flagship?: boolean;
   /** Short line shown as a highlighted pill, e.g. pricing notes */
   note?: string;
-  /** Use a drawn illustration instead of app screenshots */
-  illustration?: "gymtie";
   highlights: string[];
   media: ProductMedia;
 }
@@ -34,7 +32,6 @@ export const products: ProductItem[] = [
       "Gym management software for owners (GymTie Manager), plus a member app for gym enthusiasts (GymTie Fit)",
     tagline: "Fitness ecosystem",
     note: "GymTie Fit is free with GymTie Manager",
-    illustration: "gymtie",
     logo: "/assets/logo/gymtie.png",
     accent: "purple",
     flagship: true,

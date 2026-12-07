@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { isBetaProduct, products } from "@/app/data/products";
 import { ArrowButton, Badge, RevealTitle } from "../ui";
-import GymTieIllustration from "../illustrations/GymTieIllustration";
 import "./styles.css";
 
 const ProductCarousel = () => {
@@ -125,25 +124,19 @@ const ProductCarousel = () => {
                 Visit {product.name}
               </a>
             </div>
-            {product.illustration === "gymtie" ? (
-              <div className="fx-pcard-media fx-pcard-media--art">
-                <GymTieIllustration className="fx-pcard-art" />
-              </div>
-            ) : (
-              <div className="fx-pcard-media">
-                <Image
-                  src={product.media.showcase}
-                  alt={`${product.name} screens`}
-                  fill
-                  sizes="(max-width: 768px) 90vw, 480px"
-                />
-                <ul className="fx-pcard-tags">
-                  {product.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className="fx-pcard-media">
+              <Image
+                src={product.media.showcase}
+                alt={`${product.name} screens`}
+                fill
+                sizes="(max-width: 768px) 90vw, 480px"
+              />
+              <ul className="fx-pcard-tags">
+                {product.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>

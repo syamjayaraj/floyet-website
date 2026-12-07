@@ -59,8 +59,8 @@ const Approach = () => (
         </div>
         <div className="fx-approach-shot fx-reveal fx-rise">
           <Image
-            src="/assets/classtie/classtie.png"
-            alt="ClassTie manager, student and parent apps"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&fm=jpg&fit=crop&ar=1:1"
+            alt="A small team working together on laptops around a table"
             fill
             sizes="(max-width: 992px) 100vw, 45vw"
           />
