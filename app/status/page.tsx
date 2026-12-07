@@ -18,13 +18,16 @@ async function getStatusData() {
     ? `${proto}://${host}`
     : (process.env.NEXT_PUBLIC_SITE_URL ?? "");
 
-  const res = await fetch(`${baseUrl}/api/status`, { cache: "no-store" });
-
-  if (!res.ok) {
+  try {
+    const res = await fetch(`${baseUrl}/api/status`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
     return null;
   }
-
-  return res.json();
 }
 
 const StatusPage = async () => {

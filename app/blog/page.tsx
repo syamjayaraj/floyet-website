@@ -2,6 +2,7 @@ import styles from "./page.module.css";
 import Link from "next/link";
 import { Metadata } from "next";
 import PageHeader from "../components/PageHeader";
+import { cmsFetch } from "../lib/cms";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -16,22 +17,22 @@ export const metadata: Metadata = {
 };
 
 async function getBlogPosts() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/posts?populate=*`,
-    {
-      cache: "no-store",
-    },
-  );
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch blog posts");
-  }
-
-  return res.json();
+  return cmsFetch<{ data?: unknown[] }>("/posts?populate=*", {
+    cache: "no-store",
+  });
 }
 
 export default async function BlogPage() {
-  const { data: posts } = await getBlogPosts();
+  const result = await getBlogPosts();
+  const posts = (Array.isArray(result?.data) ? result.data : []) as {
+    id: number;
+    slug: string;
+    title: string;
+    excerpt: string;
+    publishedAt: string;
+    image?: { url?: string };
+  }[];
+  const unavailable = result === null;
 
   return (
     <main id="main-content" className={`${styles.main} glass-section`}>
@@ -54,8 +55,22 @@ export default async function BlogPage() {
             subtitle="Product stories, engineering notes, and updates - with GymTie and our portfolio at the center."
           />
 
+          {posts.length === 0 ? (
+            <div className={styles.emptyState} role="status">
+              <h2>{unavailable ? "The blog is taking a break" : "No posts yet"}</h2>
+              <p>
+                {unavailable
+                  ? "We couldn't load articles right now. Please check back in a little while."
+                  : "New product stories and engineering notes are on the way."}
+              </p>
+              <Link href="/" className="btn-apple btn-apple-primary">
+                Back to home
+              </Link>
+            </div>
+          ) : null}
+
           <div className={`${styles.postsGrid} reveal-stagger`}>
-            {posts?.map(
+            {posts.map(
               (post: {
                 id: number;
                 slug: string;

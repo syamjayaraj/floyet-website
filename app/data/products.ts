@@ -19,6 +19,8 @@ export interface ProductItem {
   flagship?: boolean;
   /** Short line shown as a highlighted pill, e.g. pricing notes */
   note?: string;
+  /** Companion apps shown as small logo pills */
+  apps?: { name: string; logo: string }[];
   highlights: string[];
   media: ProductMedia;
 }
@@ -49,6 +51,10 @@ export const products: ProductItem[] = [
     description: "Education and institute management for coaching centres, schools, and tutors",
     tagline: "Education platform",
     logo: "/assets/logo/classtie.png",
+    apps: [
+      { name: "ClassTie Manager", logo: "/assets/logo/classtie-manager.png" },
+      { name: "ClassTie Student", logo: "/assets/logo/classtie-student.png" },
+    ],
     accent: "blue",
     highlights: ["Admissions & attendance", "WhatsApp fee receipts", "Student & parent portal"],
     media: { showcase: "/assets/classtie/classtie.png" },

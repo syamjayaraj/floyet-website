@@ -1,3 +1,5 @@
+import { CMS_TIMEOUT_MS } from "./cms";
+
 export interface CareerRecord {
   id: number;
   title: string;
@@ -17,6 +19,7 @@ export async function fetchCareers(): Promise<CareerRecord[]> {
 
   const res = await fetch(`${apiUrl}/careers`, {
     next: { revalidate: 60 },
+    signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
   });
 
   if (!res.ok) {

@@ -106,6 +106,16 @@ const ProductCarousel = () => {
               </div>
               <h3>{product.name}</h3>
               <p>{product.description}.</p>
+              {product.apps ? (
+                <ul className="fx-pcard-apps" aria-label={`${product.name} apps`}>
+                  {product.apps.map((app) => (
+                    <li key={app.name}>
+                      <Image src={app.logo} alt="" width={24} height={24} />
+                      {app.name}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {product.note ? (
                 <span className="fx-pcard-note">
                   <i className="bi bi-gift" aria-hidden="true" /> {product.note}

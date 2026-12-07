@@ -1,3 +1,4 @@
+import { CMS_TIMEOUT_MS } from "./lib/cms";
 import { MetadataRoute } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://floyet.com";
@@ -6,7 +7,7 @@ async function getBlogPosts() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/posts`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
     });
     if (!res.ok) return [];
     const data = await res.json();
