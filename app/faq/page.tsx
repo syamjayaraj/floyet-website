@@ -28,7 +28,7 @@ const FAQPage = () => {
     {
       question: "Is GymTie Floyet's only product?",
       answer:
-        "GymTie is our primary investment and flagship ecosystem, but Floyet also operates ClassTie (education & tuition management), Livonomi (personal finance), YoungMenu (food businesses), DevaPatha (temples), and Onebest (gifts).",
+        "GymTie is our primary investment and flagship ecosystem, but Floyet also operates ClassTie (education & tuition management), Livonomi (personal finance), YoungMenu (food businesses), DevaPatha (temples), and Onebest (online gift store).",
     },
     {
       question: "How can I get started with YoungMenu?",

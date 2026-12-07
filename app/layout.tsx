@@ -256,7 +256,7 @@ const jsonLd = {
           position: 6,
           name: "Onebest Gifts",
           url: "https://onebest.in",
-          description: "Curated gift shop for special occasions.",
+          description: "Online gift store with curated picks for every occasion.",
         },
       ],
     },
