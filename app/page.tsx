@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Hero from "./components/Hero";
+import Approach from "./components/Approach";
+import ProductCarousel from "./components/ProductCarousel";
 import GymTieSpotlight from "./components/GymTieSpotlight";
-import ProductTeasers from "./components/ProductTeasers";
+import Process from "./components/Process";
 import AboutTrust from "./components/AboutTrust";
 import Contact from "./components/Contact";
 
@@ -13,10 +15,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main id="main-content" className="home-page">
+    <main id="main-content" className="home-page fx-page">
       <Hero />
+      <Approach />
+      <ProductCarousel />
       <GymTieSpotlight />
-      <ProductTeasers />
+      <Process />
       <AboutTrust />
       <Contact />
     </main>

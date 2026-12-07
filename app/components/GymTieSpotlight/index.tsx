@@ -1,139 +1,112 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { GYMTIE_SLIDES } from "@/app/data/gymtie-brand";
+import { GYMTIE_FIT, GYMTIE_MANAGER } from "@/app/data/gymtie-brand";
+import { ArrowButton, Badge, RevealTitle } from "../ui";
 import "./styles.css";
 
-const FEATURES = [
-  "Billing & payments",
-  "Member management",
-  "WhatsApp automation",
-  "Leaderboards",
-  "Analytics",
-  "Attendance",
+const STEPS = [
+  {
+    title: "Run the gym from one dashboard",
+    text: "Memberships, billing and attendance in GymTie Manager.",
+    image: GYMTIE_MANAGER.image,
+    label: GYMTIE_MANAGER.name,
+  },
+  {
+    title: "Automate reminders on WhatsApp",
+    text: "Renewals, receipts and follow-ups go out without anyone chasing them.",
+    image: GYMTIE_MANAGER.image,
+    label: GYMTIE_MANAGER.name,
+  },
+  {
+    title: "Give members their own app",
+    text: "GymTie Fit tracks workouts, check-ins and leaderboards.",
+    image: GYMTIE_FIT.image,
+    label: GYMTIE_FIT.name,
+  },
+  {
+    title: "See what is actually working",
+    text: "Revenue, retention and peak hours at a glance.",
+    image: GYMTIE_FIT.image,
+    label: GYMTIE_FIT.name,
+  },
 ];
 
-const SLIDE_INTERVAL = 5000;
+const IMAGES = [GYMTIE_MANAGER, GYMTIE_FIT];
 
 const GymTieSpotlight = () => {
   const [active, setActive] = useState(0);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % GYMTIE_SLIDES.length);
-    }, SLIDE_INTERVAL);
-    return () => window.clearInterval(timer);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.index));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    itemRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
+  const activeImage = STEPS[active].image;
+
   return (
-    <section
-      className="gts-section"
-      id="gymtie"
-      aria-labelledby="gts-heading"
-    >
+    <section className="fx-section fx-gymtie" id="gymtie" aria-labelledby="gymtie-heading">
       <div className="container">
-        <article className="gts-card reveal-scale">
-          <div className="gts-body">
-            <div className="gts-copy reveal-left">
-              <div className="gts-brand">
+        <header className="fx-head fx-head--center">
+          <div className="fx-reveal fx-fade">
+            <Badge>Flagship · GymTie</Badge>
+          </div>
+          <RevealTitle id="gymtie-heading" lines={["Practical results for", "real gyms across India."]} />
+        </header>
+
+        <div className="fx-story">
+          <div className="fx-story-media">
+            <div className="fx-story-frame">
+              {IMAGES.map((img) => (
                 <Image
-                  src="/assets/logo/gymtie.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                  aria-hidden="true"
+                  key={img.id}
+                  src={img.image}
+                  alt={`${img.name} app screens`}
+                  width={1100}
+                  height={600}
+                  className={`fx-story-img ${activeImage === img.image ? "is-active" : ""}`}
+                  sizes="(max-width: 992px) 100vw, 50vw"
                 />
-                <div>
-                  <span className="gts-eyebrow">Fitness ecosystem</span>
-                  <h2 id="gts-heading" className="gts-title">
-                    The GymTie ecosystem
-                  </h2>
-                </div>
-              </div>
-
-              <p className="gts-lead">
-                A connected platform for real gyms across India. Owners run
-                operations in{" "}
-                <strong className="gts-lead-manager">GymTie Manager</strong>;
-                members track their journey in{" "}
-                <strong className="gts-lead-fit">GymTie Fit</strong>.
-              </p>
-
-              <ul className="gts-features">
-                {FEATURES.map((feature) => (
-                  <li key={feature}>
-                    <i className="bi bi-check2" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="gts-actions">
-                <a
-                  href="https://gymtie.com"
-                  className="btn-apple btn-apple-primary hover-lift"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Explore GymTie
-                  <i className="bi bi-arrow-up-right ms-2" aria-hidden="true" />
-                </a>
-                <Link
-                  href="/products#gymtie"
-                  className="btn-apple btn-apple-secondary hover-lift"
-                >
-                  Full product story
-                </Link>
-              </div>
-            </div>
-
-            <div className="gts-media reveal-right">
-              <div
-                className="gts-slides"
-                aria-roledescription="carousel"
-                aria-label="GymTie app screenshots"
-              >
-                {GYMTIE_SLIDES.map((slide, index) => (
-                  <Image
-                    key={slide.id}
-                    src={slide.image}
-                    alt={slide.name}
-                    width={1100}
-                    height={600}
-                    className={`gts-slide-image ${
-                      active === index ? "is-active" : ""
-                    }`}
-                    priority={index === 0}
-                    sizes="(max-width: 992px) 100vw, 55vw"
-                  />
-                ))}
-              </div>
-
-              <div
-                className="gts-media-switch"
-                role="tablist"
-                aria-label="GymTie apps"
-              >
-                {GYMTIE_SLIDES.map((slide, index) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active === index}
-                    className={`gts-media-tab gts-media-tab--${slide.id} ${
-                      active === index ? "is-active" : ""
-                    }`}
-                    onClick={() => setActive(index)}
-                  >
-                    {slide.name.replace("GymTie ", "")}
-                  </button>
-                ))}
-              </div>
+              ))}
+              <span className="fx-story-label">
+                <span className="fx-badge-dot" aria-hidden="true" />
+                {STEPS[active].label}
+              </span>
             </div>
           </div>
-        </article>
+
+          <ol className="fx-story-steps">
+            {STEPS.map((step, i) => (
+              <li
+                key={step.title}
+                data-index={i}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                className={i === active ? "is-active" : ""}
+              >
+                <span className="fx-story-num">0{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+            <li className="fx-story-cta">
+              <ArrowButton href="https://gymtie.com">Explore GymTie</ArrowButton>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
   );

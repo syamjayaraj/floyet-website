@@ -31,7 +31,7 @@
   /* We'll use white buttons primarily */
   --color-blue-hover: #e0e0e0;
   --color-blue-active: #cccccc;
-  --color-accent-purple: #814AF6;
+  --color-accent-purple: #2f4a35;
   /* For the magical glow effects */
 
   /* Spacing System */
@@ -1508,7 +1508,7 @@ a:hover {
 .form-textarea-apple:focus {
   outline: none;
   border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 0 3px rgba(129, 74, 246, 0.25);
+  box-shadow: 0 0 0 3px rgba(47, 74, 53, 0.25);
 }
 
 .form-textarea-apple {
@@ -1897,11 +1897,11 @@ a:hover {
 
 .hover-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(129, 74, 246, 0.18);
+  box-shadow: 0 12px 32px rgba(47, 74, 53, 0.18);
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 24px rgba(129, 74, 246, 0.35);
+  box-shadow: 0 0 24px rgba(47, 74, 53, 0.35);
 }
 
 /* ---- Keyframes ---- */
@@ -1979,7 +1979,7 @@ a:hover {
 
 /* Gradient text shimmer utility */
 .text-shimmer {
-  background: linear-gradient(90deg, #814AF6 0%, #a78bfa 40%, #814AF6 80%);
+  background: linear-gradient(90deg, #2f4a35 0%, #4e7248 40%, #2f4a35 80%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

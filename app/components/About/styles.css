@@ -36,7 +36,7 @@
   height: 520px;
   top: -8%;
   left: -6%;
-  background: rgba(129, 74, 246, 0.22);
+  background: rgba(47, 74, 53, 0.22);
 }
 
 .about-orb--blue {
@@ -98,7 +98,7 @@
 }
 
 .about-profile-label {
-  color: #c4b5fd;
+  color: #3d6b45;
   display: inline-flex;
   font-size: 12px;
   font-weight: 800;
@@ -201,7 +201,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(167, 139, 250, 0.5),
+    rgba(78, 114, 72, 0.5),
     transparent
   );
   opacity: 0;
@@ -220,7 +220,7 @@
   letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 8px;
-  background: linear-gradient(135deg, #a78bfa 0%, #e9e0ff 100%);
+  background: linear-gradient(135deg, #4e7248 0%, #e4ef63 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -299,7 +299,7 @@
 
 .about-founder-content span {
   display: block;
-  color: #c4b5fd;
+  color: #3d6b45;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.1px;

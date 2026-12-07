@@ -1,6 +1,6 @@
 'use client';
 
-const SELECTORS = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-stagger';
+const SELECTORS = '.fx-reveal, .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-stagger';
 const WATCHED_ATTR = 'data-reveal-watched';
 
 const activateImmediately = () => {

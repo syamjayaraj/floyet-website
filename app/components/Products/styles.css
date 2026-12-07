@@ -1,5 +1,5 @@
 .products-page-intro {
-  padding-top: 100px;
+  padding-top: 20px;
 }
 
 .products-modern {
@@ -16,15 +16,16 @@
 .product-card {
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(20, 21, 26, 0.7));
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
+  border: 0;
+  background: var(--fx-surface-2);
+  box-shadow: none;
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
 }
 
 .product-card--standard {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(20, 21, 26, 0.72));
+  background: var(--fx-surface-2);
 }
 
 .product-card--feature {
@@ -185,7 +186,7 @@
 }
 
 .product-card-points--standard li i {
-  color: rgba(199, 175, 255, 0.85);
+  color: var(--fx-green);
   font-size: 13px;
 }
 
@@ -234,7 +235,7 @@
 
 .product-card-meta--beta {
   border-color: rgba(255, 179, 64, 0.28);
-  color: #ffbf66;
+  color: #8a5a00;
   background: rgba(255, 149, 0, 0.08);
 }
 

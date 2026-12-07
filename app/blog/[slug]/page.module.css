@@ -126,19 +126,19 @@
 }
 
 .body a {
-  color: #c4b5fd;
+  color: #3d6b45;
   text-decoration: underline;
-  text-decoration-color: rgba(167, 139, 250, 0.35);
+  text-decoration-color: rgba(78, 114, 72, 0.35);
   text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
 
 .body a:hover {
-  color: #e9e0ff;
+  color: #e4ef63;
 }
 
 .body blockquote {
-  border-left: 3px solid rgba(167, 139, 250, 0.5);
+  border-left: 3px solid rgba(78, 114, 72, 0.5);
   padding: 1rem 1.5rem;
   margin: 2rem 0;
   font-style: italic;

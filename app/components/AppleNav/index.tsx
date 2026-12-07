@@ -1,224 +1,170 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isBetaProduct, products } from "@/app/data/products";
 import "./styles.css";
 
-import Image from "next/image";
-import { isBetaProduct, products as productCatalog } from "@/app/data/products";
+const LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Blog", href: "/blog" },
+  { label: "Help", href: "/help" },
+];
 
 const AppleNav = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-
-  const products = productCatalog.map((p) => ({
-    name: p.name,
-    beta: isBetaProduct(p.id),
-    href: p.href,
-    description: p.description,
-    logo: p.logo,
-    external: true,
-  }));
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-  }, [isMobileMenuOpen]);
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setProductsOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
-      <nav className={`apple-nav ${isScrolled ? "scrolled" : ""}`}>
-        <div className="apple-nav-container">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="apple-nav-logo"
-            style={{ display: "flex", alignItems: "center", gap: "0px" }}
-          >
-            <Image
-              src="/logo.png"
-              alt="Floyet Logo"
-              width={32}
-              height={32}
-              style={{ objectFit: "contain" }}
-            />
-            FLOYET
+      <nav className={`fx-nav ${scrolled ? "is-scrolled" : ""}`} aria-label="Main">
+        <div className="fx-nav-inner">
+          <Link href="/" className="fx-nav-logo" aria-label="Floyet home">
+            <span className="fx-logo-mark">
+              <Image src="/logo.png" alt="" width={20} height={20} priority />
+            </span>
+            Floyet
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="apple-nav-items">
+          <div className="fx-nav-links">
             <div
-              className="apple-nav-link-wrapper"
-              onMouseEnter={() => setActiveDropdown("Products")}
-              onMouseLeave={() => setActiveDropdown(null)}
+              className="fx-nav-drop"
+              onMouseEnter={() => setProductsOpen(true)}
+              onMouseLeave={() => setProductsOpen(false)}
             >
-              <Link href="/products" className="apple-nav-link">
-                Products
-              </Link>
-              {/* Dropdown for Products */}
-              <div
-                className={`apple-nav-dropdown ${
-                  activeDropdown === "Products" ? "active" : ""
-                }`}
+              <Link
+                href="/products"
+                className={`fx-nav-link ${isActive("/products") ? "is-active" : ""}`}
+                aria-haspopup="true"
+                aria-expanded={productsOpen}
+                onFocus={() => setProductsOpen(true)}
               >
-                <div className="apple-nav-dropdown-content">
-                  {products.map((product) => (
-                    <Link
-                      key={product.name}
-                      href={product.href}
-                      className="dropdown-item"
-                      target={product.external ? "_blank" : undefined}
-                      rel={product.external ? "noopener noreferrer" : undefined}
+                Products <i className="bi bi-chevron-down" aria-hidden="true" />
+              </Link>
+              <div className={`fx-nav-panel ${productsOpen ? "is-open" : ""}`}>
+                <div className="fx-nav-panel-grid">
+                  {products.map((p) => (
+                    <a
+                      key={p.id}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="fx-nav-product"
+                      onBlur={(e) => {
+                        if (!e.currentTarget.parentElement?.parentElement?.parentElement?.contains(e.relatedTarget as Node)) {
+                          setProductsOpen(false);
+                        }
+                      }}
                     >
-                      <Image
-                        src={product.logo}
-                        alt={`${product.name} logo`}
-                        width={32}
-                        height={32}
-                        className="dropdown-product-logo"
-                      />
-                      <div>
-                        <div className="dropdown-title-row">
-                          <span className="dropdown-title">{product.name}</span>
-                          {product.beta ? (
-                            <span className="nav-product-beta">Beta</span>
-                          ) : null}
-                        </div>
-                        <div className="dropdown-description">
-                          {product.description}
-                        </div>
-                      </div>
-                    </Link>
+                      <Image src={p.logo} alt="" width={36} height={36} />
+                      <span>
+                        <strong>
+                          {p.name}
+                          {isBetaProduct(p.id) ? <em>Beta</em> : null}
+                        </strong>
+                        <small>{p.description}</small>
+                      </span>
+                    </a>
                   ))}
                 </div>
+                <Link href="/products" className="fx-nav-panel-all">
+                  View all products <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Link>
               </div>
             </div>
-
-            <Link href="/about" className="apple-nav-link">
-              About
-            </Link>
-            <Link href="/careers" className="apple-nav-link">
-              Careers
-            </Link>
-            <Link href="/blog" className="apple-nav-link">
-              Blog
-            </Link>
-            <Link href="/contact" className="apple-nav-link">
-              Contact
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className={`apple-nav-mobile-btn ${
-              isMobileMenuOpen ? "active" : ""
-            }`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Menu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      <div className={`apple-mobile-menu ${isMobileMenuOpen ? "active" : ""}`}>
-        <div className="apple-mobile-menu-content">
-          <div className="mobile-menu-section">
-            <div className="mobile-menu-label">Products</div>
-            <Link
-              href="/products"
-              className="mobile-menu-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              All products
-            </Link>
-            {products.map((product) => (
+            {LINKS.map((l) => (
               <Link
-                key={product.name}
-                href={product.href}
-                className="mobile-menu-item"
-                onClick={() => setIsMobileMenuOpen(false)}
-                target={product.external ? "_blank" : undefined}
-                rel={product.external ? "noopener noreferrer" : undefined}
+                key={l.href}
+                href={l.href}
+                className={`fx-nav-link ${isActive(l.href) ? "is-active" : ""}`}
               >
-                <Image
-                  src={product.logo}
-                  alt={`${product.name} logo`}
-                  width={32}
-                  height={32}
-                  className="mobile-product-logo"
-                />
-                <div>
-                  <div className="mobile-item-name-row">
-                    <span className="mobile-item-name">{product.name}</span>
-                    {product.beta ? (
-                      <span className="nav-product-beta">Beta</span>
-                    ) : null}
-                  </div>
-                  <div className="mobile-item-description">
-                    {product.description}
-                  </div>
-                </div>
+                {l.label}
               </Link>
             ))}
           </div>
 
-          <div className="mobile-menu-section">
-            <Link
-              href="/about"
-              className="mobile-menu-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              About
+          <div className="fx-nav-actions">
+            <Link href="/faq" className="fx-nav-pill fx-nav-pill--light">
+              FAQ
             </Link>
-            <Link
-              href="/careers"
-              className="mobile-menu-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Careers
-            </Link>
-            <Link
-              href="/blog"
-              className="mobile-menu-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Blog
-            </Link>
-            <Link
-              href="/contact"
-              className="mobile-menu-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Contact
+            <Link href="/contact" className="fx-nav-pill fx-nav-pill--dark">
+              Contact us
             </Link>
           </div>
+
+          <button
+            type="button"
+            className={`fx-nav-burger ${menuOpen ? "is-open" : ""}`}
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="fx-mobile-menu"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </nav>
+
+      <div id="fx-mobile-menu" className={`fx-mobile ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen}>
+        <div className="fx-mobile-inner">
+          <span className="fx-mobile-label">Products</span>
+          <div className="fx-mobile-products">
+            {products.map((p) => (
+              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>
+                <Image src={p.logo} alt="" width={32} height={32} />
+                <span>
+                  {p.name}
+                  {isBetaProduct(p.id) ? <em>Beta</em> : null}
+                </span>
+              </a>
+            ))}
+          </div>
+          <span className="fx-mobile-label">Company</span>
+          <div className="fx-mobile-links">
+            {[{ label: "All products", href: "/products" }, ...LINKS, { label: "FAQ", href: "/faq" }].map((l) => (
+              <Link key={l.href} href={l.href} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>
+                {l.label}
+                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/contact"
+            className="fx-btn fx-btn--dark fx-mobile-cta"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>Contact us</span>
+            <span className="fx-btn-icon" aria-hidden="true">
+              <i className="bi bi-arrow-up-right" />
+            </span>
+          </Link>
         </div>
       </div>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="apple-mobile-overlay"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
     </>
   );
 };

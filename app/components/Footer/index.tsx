@@ -85,48 +85,60 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="apple-footer">
+    <footer className="fx-footer">
       <div className="container">
-        {/* Main Footer Content */}
-        <div className="footer-grid">
-          {/* Brand Column */}
-          <div className="footer-brand-col">
-            <Link href="/" className="footer-logo">
-              <Image
-                src="/logo.png"
-                alt="Floyet"
-                width={32}
-                height={32}
-                className="footer-logo-image"
-              />
-              <span>FLOYET</span>
+        <div className="fx-footer-cta">
+          <div>
+            <span className="fx-footer-kicker">From planning to everyday use</span>
+            <h2>Have a workflow that needs better software?</h2>
+          </div>
+          <Link href="/contact" className="fx-btn fx-btn--accent">
+            <span>Start a conversation</span>
+            <span className="fx-btn-icon" aria-hidden="true">
+              <i className="bi bi-arrow-up-right" />
+            </span>
+          </Link>
+        </div>
+
+        <div className="fx-footer-grid">
+          <div className="fx-footer-brand">
+            <Link href="/" className="fx-footer-logo">
+              <span className="fx-logo-mark fx-logo-mark--light">
+                <Image src="/logo.png" alt="" width={20} height={20} />
+              </span>
+              Floyet
             </Link>
-            <p className="footer-tagline">
+            <p>
               Floyet builds focused digital products across fitness, education,
               food, temples, finance, and retail.
             </p>
+            <div className="fx-footer-social">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className={`bi ${social.icon}`} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Sitemaps */}
-          {footerSections.map((section, idx) => (
-            <div key={idx}>
-              <h4 className="footer-section-title">{section.title}</h4>
-              <ul className="footer-links-list">
-                {section.links.map((link, linkIdx) => (
-                  <li key={linkIdx} className="footer-link-item">
+          {footerSections.map((section) => (
+            <div key={section.title}>
+              <h4 className="fx-footer-title">{section.title}</h4>
+              <ul className="fx-footer-links">
+                {section.links.map((link) => (
+                  <li key={link.label}>
                     {"external" in link && link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer-link"
-                      >
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
                         {link.label}
                       </a>
                     ) : (
-                      <Link href={link.href} className="footer-link">
-                        {link.label}
-                      </Link>
+                      <Link href={link.href}>{link.label}</Link>
                     )}
                   </li>
                 ))}
@@ -135,29 +147,11 @@ const Footer = () => {
           ))}
         </div>
 
-        {/* Bottom Bar */}
-        <div className="footer-bottom">
-          {/* Copyright */}
-          <p className="footer-copyright">
-            © {currentYear} Floyet Labs & Technologies LLP. All rights reserved.
-          </p>
-
-          {/* Social Links */}
-          <div className="footer-social-links">
-            {socialLinks.map((social, idx) => (
-              <a
-                key={idx}
-                href={social.url}
-                aria-label={social.label}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-              >
-                <i className={`bi ${social.icon}`}></i>
-              </a>
-            ))}
-          </div>
+        <div className="fx-footer-bottom">
+          <p>© {currentYear} Floyet Labs &amp; Technologies LLP. All rights reserved.</p>
+          <p>Made in Kozhikode, Kerala</p>
         </div>
+        <div className="fx-footer-word" aria-hidden="true">floyet</div>
       </div>
     </footer>
   );

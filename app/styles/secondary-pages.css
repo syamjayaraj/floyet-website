@@ -53,7 +53,7 @@
 }
 
 .status-row--primary {
-  background: rgba(129, 74, 246, 0.06);
+  background: rgba(47, 74, 53, 0.06);
 }
 
 .status-row-name {
@@ -72,9 +72,9 @@
   text-transform: uppercase;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(129, 74, 246, 0.15);
-  color: #c4b5fd;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: rgba(47, 74, 53, 0.15);
+  color: #3d6b45;
+  border: 1px solid rgba(78, 114, 72, 0.3);
 }
 
 .status-row-meta {
@@ -154,9 +154,9 @@
 }
 
 .help-card--featured {
-  border-color: rgba(167, 139, 250, 0.35);
+  border-color: rgba(78, 114, 72, 0.35);
   background:
-    radial-gradient(circle at top right, rgba(129, 74, 246, 0.12), transparent 50%),
+    radial-gradient(circle at top right, rgba(47, 74, 53, 0.12), transparent 50%),
     var(--color-background-elevated);
 }
 
@@ -168,7 +168,7 @@
 }
 
 .help-card--featured .help-card-icon {
-  color: #c4b5fd;
+  color: #3d6b45;
 }
 
 .help-card-title {

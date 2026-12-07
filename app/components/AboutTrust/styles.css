@@ -1,114 +1,80 @@
-.about-trust {
-  padding: 100px 0;
-  background: var(--color-background-secondary);
-}
-
-.about-trust-inner {
+.fx-about-panel {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
-  align-items: center;
-  padding: 56px;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(32px, 5vw, 72px);
   border-radius: 28px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, #3d5a3c 0%, #1f2f21 55%, #141c15 100%);
+  color: #fff;
+  overflow: hidden;
 }
-
-.about-trust-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-  margin-bottom: 12px;
+.fx-about .fx-title { color: #fff; margin-top: 18px; }
+.fx-about-text {
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 34em;
 }
-
-.about-trust-headline {
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.about-trust-text {
-  color: var(--color-text-secondary);
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 18px;
-  max-width: 520px;
-}
-
-.about-trust-products {
+.fx-about-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin: 26px 0 30px;
 }
-
-.about-trust-product-pill {
+.fx-about-pills a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 99px;
+  font-size: 13px;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s;
 }
-
-.about-trust-product-pill img {
-  border-radius: 4px;
-  object-fit: contain;
+.fx-about-pills a:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.fx-about-pills img { border-radius: 5px; }
+.fx-about-pills em {
+  font-style: normal;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--fx-accent);
+  color: var(--fx-ink);
 }
-
-.about-trust-visual {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.about-trust-visual .product-showcase {
-  flex-shrink: 0;
-}
-
-.about-trust-stats {
+.fx-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
+  margin: 0;
+  align-content: end;
+}
+.fx-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fx-stat dd {
+  margin: 0 0 12px;
+  font-family: var(--fx-font);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fx-accent);
+}
+.fx-stat dt {
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
 }
 
-.about-trust-stat {
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.about-trust-stat-value {
-  font-size: clamp(28px, 4vw, 36px);
-  font-weight: 800;
-  margin-bottom: 6px;
-  background: linear-gradient(135deg, #a78bfa 0%, #e9e0ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.about-trust-stat-label {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
-
-@media (max-width: 768px) {
-  .about-trust-inner {
-    grid-template-columns: 1fr;
-    padding: 32px 24px;
-  }
-
-  .about-trust-text {
-    max-width: none;
-  }
-
-  .about-trust-products {
-    margin-bottom: 18px;
-  }
+@media (max-width: 991px) {
+  .fx-about-panel { grid-template-columns: 1fr; }
 }

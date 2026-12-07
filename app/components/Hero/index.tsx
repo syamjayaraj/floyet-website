@@ -1,26 +1,81 @@
-import AnimatedBackground from "../AnimatedBackground";
+import Image from "next/image";
+import { ArrowButton, Badge, RevealTitle } from "../ui";
 import "./styles.css";
+
+const UNSPLASH = "https://images.unsplash.com/";
+const SCENES = [
+  {
+    slot: "a",
+    src: `${UNSPLASH}photo-1630065612426-e03d3fec7348?w=1400&q=80&fm=jpg&fit=crop&ar=4:3`,
+    alt: "A man training on a machine at a gym",
+    label: "Gyms · GymTie",
+  },
+  {
+    slot: "b",
+    src: `${UNSPLASH}photo-1509062522246-3755977927d7?w=900&q=80&fm=jpg&fit=crop&ar=16:10`,
+    alt: "A teacher presenting to students in a classroom",
+    label: "Institutes · ClassTie",
+  },
+  {
+    slot: "c",
+    src: `${UNSPLASH}photo-1765735049473-7cb6466e5b3f?w=700&q=80&fm=jpg&fit=crop&ar=1:1`,
+    alt: "A chef working in a restaurant kitchen",
+    label: "Restaurants · YoungMenu",
+  },
+  {
+    slot: "d",
+    src: `${UNSPLASH}photo-1641666017842-f94246ef2961?w=700&q=80&fm=jpg&fit=crop&ar=1:1`,
+    alt: "Decorated elephants at a temple festival in Kerala",
+    label: "Temples · DevaPatha",
+  },
+];
 
 const Hero = () => {
   return (
-    <section className="apple-hero" id="home">
-      <AnimatedBackground />
-      <div className="container apple-hero-container">
-        <div className="apple-hero-content">
-          <div className="apple-hero-eyebrow hero-child-1">Floyet Labs &amp; Technologies</div>
-          <h1 className="apple-hero-headline hero-child-2">
-            Engineered in the lab.<br /> Proven in the <span>real world</span>.
-          </h1>
-          <p className="apple-hero-subhead hero-child-3">
-            We build focused, high-quality products that make everyday life and work easier.
-          </p>
-          <div className="apple-hero-cta hero-child-4">
-            <a href="/#contact" className="btn-apple btn-apple-primary hover-lift">
-              Get in Touch
-            </a>
-            <a href="#gymtie" className="btn-apple btn-apple-secondary hover-lift">
-              Explore Products <i className="bi bi-arrow-down" aria-hidden="true"></i>
-            </a>
+    <section className="fx-hero" id="home">
+      <div className="fx-hero-grid" aria-hidden="true" />
+      <div className="container fx-hero-inner">
+        <div className="fx-reveal fx-fade">
+          <Badge>Floyet Labs &amp; Technologies</Badge>
+        </div>
+        <RevealTitle
+          as="h1"
+          className="fx-hero-title"
+          lines={["Engineered in the lab.", "Proven in the real world."]}
+        />
+        <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
+          We build focused software for gyms, institutes, restaurants, temples
+          and households, and run it with them every day.
+        </p>
+        <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
+          <ArrowButton href="/#contact">Talk to us</ArrowButton>
+          <ArrowButton href="/#products" variant="light" arrow="down">
+            Explore products
+          </ArrowButton>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="fx-hero-stage fx-reveal fx-rise">
+          <div className="fx-mosaic">
+            {SCENES.map((scene) => (
+              <figure key={scene.label} className={`fx-mosaic-tile fx-mosaic-tile--${scene.slot}`}>
+                <Image src={scene.src} alt={scene.alt} fill priority={scene.slot === "a"} sizes="(max-width: 768px) 100vw, 50vw" />
+                <figcaption>
+                  <span className="fx-badge-dot" aria-hidden="true" />
+                  {scene.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="fx-chip fx-chip--a">
+            <i className="bi bi-lightning-charge" aria-hidden="true" /> 100+ businesses on GymTie
+          </div>
+          <div className="fx-chip fx-chip--b">
+            <i className="bi bi-people" aria-hidden="true" /> 50K+ end users
+          </div>
+          <div className="fx-chip fx-chip--c">
+            <i className="bi bi-grid" aria-hidden="true" /> 6 product lines
           </div>
         </div>
       </div>

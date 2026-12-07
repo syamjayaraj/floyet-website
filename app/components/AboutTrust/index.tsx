@@ -1,107 +1,62 @@
-import Link from "next/link";
 import Image from "next/image";
-import {
-  FLOYET_ECOSYSTEM_MEDIA,
-  isBetaProduct,
-  products,
-} from "@/app/data/products";
+import { isBetaProduct, products } from "@/app/data/products";
 import AnimatedCounter from "../AnimatedCounter";
-import ProductShowcase from "../ProductShowcase";
+import { ArrowButton, Badge, RevealTitle } from "../ui";
 import "./styles.css";
 
-const AboutTrust = () => {
-  const stats = [
-    { value: "100+", label: "Gyms & businesses on GymTie" },
-    { value: "50K+", label: "End users reached" },
-    { value: "6", label: "Product lines total" },
-    { value: "2025", label: "Registered LLP" },
-  ];
+const STATS = [
+  { value: "100+", label: "Gyms and businesses on GymTie" },
+  { value: "50K+", label: "End users reached" },
+  { value: "6", label: "Product lines" },
+  { value: "2025", label: "Registered LLP" },
+];
 
-  return (
-    <section
-      className="about-trust section glass-section"
-      aria-labelledby="about-trust-heading"
-    >
-      <div className="glass-section__ambient" aria-hidden="true">
-        <div
-          className="glass-orb glass-orb--purple"
-          style={{ width: 500, height: 500, top: "-20%", right: "-10%" }}
-        />
-        <div
-          className="glass-orb glass-orb--blue"
-          style={{ width: 380, height: 380, bottom: "-15%", left: "-8%" }}
-        />
-      </div>
-      <div className="container glass-section__inner">
-        <div className="about-trust-inner liquid-glass liquid-glass--elevated reveal-scale">
-          <div className="about-trust-copy reveal-left">
-            <div className="about-trust-eyebrow">About Floyet</div>
-            <h2 id="about-trust-heading" className="about-trust-headline">
-              Product-led software studio. Built in India.
-            </h2>
-            <p className="about-trust-text">
-              Floyet Labs &amp; Technologies LLP builds focused digital products
-              for fitness, education, food, temples, personal finance, and retail. We
-              prioritize practical workflows, clear UX, and reliable operations.
-            </p>
-            <div className="about-trust-products" aria-label="Floyet products">
-              {products.map((product) => (
-                <a
-                  key={product.id}
-                  href={product.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="about-trust-product-pill liquid-glass liquid-glass--strong"
-                >
-                  <Image
-                    src={product.logo}
-                    alt=""
-                    width={16}
-                    height={16}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {product.name}
-                    {isBetaProduct(product.id) ? " (Beta)" : ""}
-                  </span>
-                </a>
-              ))}
-            </div>
-            <Link
-              href="/about"
-              className="btn-apple btn-apple-secondary hover-lift"
-            >
-              Meet the team{" "}
-              <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
-            </Link>
+const AboutTrust = () => (
+  <section className="fx-section fx-about" aria-labelledby="about-trust-heading">
+    <div className="container">
+      <div className="fx-about-panel">
+        <div className="fx-about-copy">
+          <div className="fx-reveal fx-fade">
+            <Badge className="fx-badge--dark">About Floyet</Badge>
           </div>
-
-          <div className="about-trust-visual reveal-right">
-            <ProductShowcase
-              src={FLOYET_ECOSYSTEM_MEDIA}
-              alt="Floyet product ecosystem placeholder"
-              label="Photo placeholder"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <div className="about-trust-stats reveal-stagger" role="list">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="about-trust-stat liquid-glass liquid-glass--interactive reveal-child"
-                  role="listitem"
-                >
-                  <div className="about-trust-stat-value">
-                    <AnimatedCounter value={stat.value} />
-                  </div>
-                  <div className="about-trust-stat-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+          <RevealTitle
+            id="about-trust-heading"
+            lines={["Product-led studio.", "Built in Kerala."]}
+          />
+          <p className="fx-about-text fx-reveal fx-fade">
+            Floyet Labs &amp; Technologies LLP builds and runs focused digital
+            products for fitness, education, food, temples, personal finance
+            and retail. We put practical workflows, clear UX and reliable
+            operations ahead of feature lists.
+          </p>
+          <div className="fx-about-pills fx-reveal fx-fade" aria-label="Floyet products">
+            {products.map((p) => (
+              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer">
+                <Image src={p.logo} alt="" width={18} height={18} />
+                {p.name}
+                {isBetaProduct(p.id) ? <em>Beta</em> : null}
+              </a>
+            ))}
+          </div>
+          <div className="fx-reveal fx-fade">
+            <ArrowButton href="/about" variant="light">
+              Meet the team
+            </ArrowButton>
           </div>
         </div>
+        <dl className="fx-stats reveal-stagger">
+          {STATS.map((s) => (
+            <div key={s.label} className="fx-stat reveal-child">
+              <dt>{s.label}</dt>
+              <dd>
+                <AnimatedCounter value={s.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default AboutTrust;

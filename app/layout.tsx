@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
 import "./globals.css";
+import "./styles/theme.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import BootstrapClient from "@/app/components/BootstrapClient";
 import AnimationUtility from "./components/AnimationUtility";
@@ -94,7 +97,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0F",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
