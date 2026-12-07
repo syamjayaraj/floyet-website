@@ -35,17 +35,22 @@ const FaqAccordion = ({ items }: FaqAccordionProps) => {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
               >
                 <span>{faq.question}</span>
-                <i className={`bi ${isOpen ? "bi-chevron-up" : "bi-chevron-down"}`} aria-hidden="true" />
+                <span className="faq-accordion-icon" aria-hidden="true">
+                  <i className="bi bi-chevron-down" />
+                </span>
               </button>
             </h3>
+            {/* Panel stays mounted so its height can animate; inert hides it from focus and screen readers when closed */}
             <div
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
               className="faq-accordion-panel"
-              hidden={!isOpen}
+              inert={!isOpen}
             >
-              <p>{faq.answer}</p>
+              <div className="faq-accordion-panel-inner">
+                <p>{faq.answer}</p>
+              </div>
             </div>
           </div>
         );
