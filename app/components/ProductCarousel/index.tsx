@@ -137,9 +137,18 @@ const ProductCarousel = () => {
             <div className="fx-pcard-media">
               <Image
                 src={product.media.showcase}
+                alt=""
+                aria-hidden="true"
+                fill
+                className="fx-pcard-media-bg"
+                sizes="(max-width: 768px) 90vw, 600px"
+              />
+              <Image
+                src={product.media.showcase}
                 alt={`${product.name} screens`}
                 fill
-                sizes="(max-width: 768px) 90vw, 480px"
+                className="fx-pcard-media-img"
+                sizes="(max-width: 768px) 90vw, 600px"
               />
               <ul className="fx-pcard-tags">
                 {product.highlights.map((h) => (

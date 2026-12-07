@@ -1,5 +1,5 @@
 .fx-carousel {
-  --card-w: min(960px, 86vw);
+  --card-w: min(1080px, 88vw);
   display: flex;
   gap: 20px;
   margin-top: 56px;
@@ -14,7 +14,7 @@
   flex: 0 0 var(--card-w);
   scroll-snap-align: center;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
   min-height: 340px;
   border-radius: 22px;
   background: var(--fx-surface);
@@ -90,10 +90,18 @@
 }
 .fx-pcard-media {
   position: relative;
-  min-height: 280px;
+  min-height: 340px;
   background: #1a1d1a;
+  overflow: hidden;
 }
-.fx-pcard-media img { object-fit: cover; }
+/* Blurred copy fills any space around the full, uncropped screenshot */
+.fx-pcard-media .fx-pcard-media-bg {
+  object-fit: cover;
+  filter: blur(28px) saturate(1.1);
+  transform: scale(1.25);
+  opacity: 0.85;
+}
+.fx-pcard-media .fx-pcard-media-img { object-fit: contain; }
 .fx-pcard-tags {
   position: absolute;
   top: 16px;
@@ -155,8 +163,9 @@
 .fx-arrows button:disabled { opacity: 0.4; }
 
 @media (max-width: 767px) {
-  .fx-pcard { grid-template-columns: 1fr; }
-  .fx-pcard-media { order: -1; min-height: 0; aspect-ratio: 16 / 9; }
+  .fx-pcard { grid-template-columns: minmax(0, 1fr); }
+  .fx-pcard-media { order: -1; min-height: 0; aspect-ratio: 11 / 6; }
+  .fx-pcard-tags { display: none; }
   .fx-pcard-copy { padding: 24px; }
   .fx-pcard-link { padding-top: 18px; }
 }
