@@ -1,21 +1,23 @@
 .faq-accordion {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 720px;
+  gap: 10px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
 .faq-accordion-item {
   border-radius: 18px;
-  border: 1px solid var(--color-separator);
-  background: var(--color-background-elevated);
+  background: var(--fx-surface-2, #f1f4ef);
+  border: 1px solid transparent;
   overflow: hidden;
-  transition: border-color 0.2s ease;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .faq-accordion-item.is-open {
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--fx-surface, #fff);
+  border-color: var(--fx-line-strong, rgba(18, 21, 18, 0.14));
+  box-shadow: 0 14px 40px rgba(30, 45, 32, 0.07);
 }
 
 .faq-accordion-heading {
@@ -28,38 +30,78 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px;
+  padding: 20px 22px 20px 24px;
   background: none;
   border: none;
-  color: var(--color-text-primary);
-  font-family: var(--font-display);
+  color: var(--fx-ink, #121512);
+  font-family: var(--fx-font, inherit);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.faq-accordion-trigger:hover {
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .faq-accordion-trigger:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--fx-green, #2f4a35);
   outline-offset: -2px;
+  border-radius: 18px;
 }
 
+.faq-accordion-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: rgba(18, 21, 18, 0.06);
+  color: var(--fx-ink, #121512);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.3s ease;
+}
+
+.faq-accordion-item.is-open .faq-accordion-icon {
+  transform: rotate(180deg);
+  background: var(--fx-ink, #121512);
+  color: #fff;
+}
+
+/* Smooth height animation: grid row goes from 0fr to 1fr */
 .faq-accordion-panel {
-  padding: 0 24px 20px;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-accordion-item.is-open .faq-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-accordion-panel-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .faq-accordion-panel p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+  padding: 0 24px 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fx-muted, #5c655d);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.faq-accordion-panel[hidden] {
-  display: none;
+.faq-accordion-item.is-open .faq-accordion-panel p {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-accordion-panel,
+  .faq-accordion-panel p,
+  .faq-accordion-icon {
+    transition: none;
+  }
 }
