@@ -44,12 +44,11 @@ const Hero = () => {
           lines={["Engineered in the lab.", "Proven in the real world."]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
-          Floyet manages and organizes everyday operations for{" "}
-          <span className="fx-hl">gyms</span>,{" "}
-          <span className="fx-hl">institutes</span>,{" "}
-          <span className="fx-hl">restaurants</span>,{" "}
-          <span className="fx-hl">temples</span>,{" "}
-          <span className="fx-hl">households</span> and more, all in one place.
+          Everything to run your <span className="fx-hl">gym</span>,{" "}
+          <span className="fx-hl">institute</span>,{" "}
+          <span className="fx-hl">restaurant</span> or{" "}
+          <span className="fx-hl">temple</span>, from biometric devices to
+          software. Plus personal finance and health tools for individuals.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
           <ArrowButton href="/#contact">Talk to us</ArrowButton>
