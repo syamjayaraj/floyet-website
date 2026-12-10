@@ -41,16 +41,11 @@ const Hero = () => {
         <RevealTitle
           as="h1"
           className="fx-hero-title"
-          lines={["Engineered in the lab.", "Proven in the real world."]}
+          lines={["For people and businesses:", "we take care of the organizing."]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
-          We build focused software for{" "}
-          <span className="fx-hl">gyms</span>,{" "}
-          <span className="fx-hl">institutes</span>,{" "}
-          <span className="fx-hl">restaurants</span>,{" "}
-          <span className="fx-hl">temples</span> and{" "}
-          <span className="fx-hl">households</span>, and run it with them every
-          day.
+          Floyet manages and organizes your products, platforms and everyday
+          operations, for individuals and businesses.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
           <ArrowButton href="/#contact">Talk to us</ArrowButton>
