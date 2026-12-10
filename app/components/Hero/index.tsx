@@ -41,11 +41,11 @@ const Hero = () => {
         <RevealTitle
           as="h1"
           className="fx-hero-title"
-          lines={["For people and businesses:", "we take care of the organizing."]}
+          lines={["For people and businesses:", "we take care of the organizing"]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
-          Floyet manages and organizes your products, platforms and everyday
-          operations, for individuals and businesses.
+          Floyet manages and organizes everyday operations for gyms, institutes,
+          restaurants, temples, households and more, all in one place.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
           <ArrowButton href="/#contact">Talk to us</ArrowButton>
