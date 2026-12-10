@@ -48,7 +48,7 @@ const Hero = () => {
           <span className="fx-hl">institute</span>,{" "}
           <span className="fx-hl">restaurant</span> or{" "}
           <span className="fx-hl">temple</span>. Plus{" "}
-          <span className="fx-hl">personal finance</span> and{" "}
+          <span className="fx-hl">finance</span> and{" "}
           <span className="fx-hl">health</span> tools for individuals.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
