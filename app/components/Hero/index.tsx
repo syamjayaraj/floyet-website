@@ -44,8 +44,12 @@ const Hero = () => {
           lines={["For people and businesses:", "we take care of the organizing"]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
-          Floyet manages and organizes everyday operations for gyms, institutes,
-          restaurants, temples, households and more, all in one place.
+          Floyet manages and organizes everyday operations for{" "}
+          <span className="fx-hl">gyms</span>,{" "}
+          <span className="fx-hl">institutes</span>,{" "}
+          <span className="fx-hl">restaurants</span>,{" "}
+          <span className="fx-hl">temples</span>,{" "}
+          <span className="fx-hl">households</span> and more, all in one place.
         </p>
         <div className="fx-hero-cta fx-reveal fx-fade" style={{ transitionDelay: ".35s" }}>
           <ArrowButton href="/#contact">Talk to us</ArrowButton>
