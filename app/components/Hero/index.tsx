@@ -41,7 +41,7 @@ const Hero = () => {
         <RevealTitle
           as="h1"
           className="fx-hero-title"
-          lines={["For people and businesses:", "we take care of the organizing"]}
+          lines={["Engineered in the lab.", "Proven in the real world."]}
         />
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
           Floyet manages and organizes everyday operations for{" "}
