@@ -56,6 +56,7 @@
 }
 .fx-mosaic-tile {
   position: relative;
+  isolation: isolate;
   margin: 0;
   border-radius: 18px;
   overflow: hidden;
@@ -72,6 +73,7 @@
   position: absolute;
   left: 12px;
   bottom: 12px;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -83,9 +85,33 @@
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s var(--fx-ease);
+}
+.fx-mosaic-arrow {
+  font-size: 11px;
+  color: var(--fx-muted);
+  transition: transform 0.25s var(--fx-ease), color 0.25s var(--fx-ease);
+}
+.fx-mosaic-tile:hover figcaption {
+  background: #fff;
+}
+.fx-mosaic-tile:hover .fx-mosaic-arrow {
+  color: var(--fx-ink);
+  transform: translate(1.5px, -1.5px);
+}
+.fx-mosaic-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 18px;
+}
+.fx-mosaic-link:focus-visible {
+  outline: 2px solid var(--fx-green);
+  outline-offset: -4px;
 }
 .fx-chip {
   position: absolute;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -119,6 +145,7 @@
 @media (max-width: 576px) {
   .fx-mosaic { grid-template-rows: 220px 140px 140px; gap: 8px; }
   .fx-mosaic-tile figcaption { font-size: 11px; padding: 5px 10px; left: 8px; bottom: 8px; }
+  .fx-mosaic-arrow { display: none; }
 }
 @media (max-width: 576px) {
   .fx-hero { padding-top: 120px; }
@@ -129,6 +156,18 @@
   color: var(--fx-ink);
   font-weight: 600;
   white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 21, 18, 0.35);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
   background: linear-gradient(transparent 58%, rgba(228, 239, 99, 0.85) 58%, rgba(228, 239, 99, 0.85) 92%, transparent 92%);
-  padding: 0 2px;
+  padding: 0 3px;
+  border-radius: 4px;
+  transition: background 0.2s var(--fx-ease), text-decoration-color 0.2s var(--fx-ease), color 0.2s var(--fx-ease);
+}
+.fx-hl:hover,
+.fx-hl:focus-visible {
+  color: var(--fx-ink);
+  text-decoration-color: var(--fx-ink);
+  background: linear-gradient(transparent 14%, var(--fx-accent) 14%, var(--fx-accent) 94%, transparent 94%);
 }
