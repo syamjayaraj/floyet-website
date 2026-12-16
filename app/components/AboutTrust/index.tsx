@@ -5,8 +5,8 @@ import { ArrowButton, Badge, RevealTitle } from "../ui";
 import "./styles.css";
 
 const STATS = [
-  { value: "100+", label: "Gyms and businesses on GymTie" },
-  { value: "50K+", label: "End users reached" },
+  { value: "150+", label: "Gyms and businesses" },
+  { value: "1L+", label: "End users reached" },
   { value: "6", label: "Product lines" },
   { value: "2025", label: "Registered LLP" },
 ];

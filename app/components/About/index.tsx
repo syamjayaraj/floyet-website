@@ -4,8 +4,8 @@ import { isBetaProduct, products } from "@/app/data/products";
 
 const About = () => {
   const achievements = [
-    { number: "100+", label: "Businesses Served" },
-    { number: "50K+", label: "Users Reached" },
+    { number: "150+", label: "Gyms and Businesses" },
+    { number: "1L+", label: "End Users Reached" },
     { number: "5", label: "Products" },
     { number: "2025", label: "Registered LLP" },
   ];

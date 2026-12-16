@@ -116,10 +116,10 @@ const Hero = () => {
             ))}
           </div>
           <div className="fx-chip fx-chip--a">
-            <i className="bi bi-lightning-charge" aria-hidden="true" /> 100+ businesses on GymTie
+            <i className="bi bi-lightning-charge" aria-hidden="true" /> 150+ gyms and businesses
           </div>
           <div className="fx-chip fx-chip--b">
-            <i className="bi bi-people" aria-hidden="true" /> 50K+ end users
+            <i className="bi bi-people" aria-hidden="true" /> 1L+ end users
           </div>
           <div className="fx-chip fx-chip--c">
             <i className="bi bi-grid" aria-hidden="true" /> 6 product lines
