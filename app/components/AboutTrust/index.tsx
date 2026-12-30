@@ -25,8 +25,8 @@ const AboutTrust = () => (
           />
           <p className="fx-about-text fx-reveal fx-fade">
             Floyet Labs &amp; Technologies LLP builds and runs focused digital
-            products for fitness, education, food, temples, personal finance
-            and retail. We put practical workflows, clear UX and reliable
+            products for fitness, education, healthcare, service businesses,
+            food, temples, personal finance and retail. We put practical workflows, clear UX and reliable
             operations ahead of feature lists.
           </p>
           <div className="fx-about-pills fx-reveal fx-fade" aria-label="Floyet products">

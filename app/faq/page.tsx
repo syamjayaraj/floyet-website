@@ -5,7 +5,7 @@ import FaqAccordion from "../components/FaqAccordion";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers about Floyet and our products — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest.",
+    "Answers about Floyet and our products — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest.",
 };
 
 const FAQPage = () => {
@@ -13,7 +13,7 @@ const FAQPage = () => {
     {
       question: "What does Floyet do?",
       answer:
-        "Floyet Labs & Technologies LLP is a product company from Kerala. Our primary product is GymTie - a complete gym management ecosystem. We also build ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest for other vertical markets.",
+        "Floyet Labs & Technologies LLP is a product company from Kerala. Our primary product is GymTie - a complete gym management ecosystem. We also build ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest for other vertical markets.",
     },
     {
       question: "What is GymTie?",
@@ -28,7 +28,7 @@ const FAQPage = () => {
     {
       question: "Is GymTie Floyet's only product?",
       answer:
-        "GymTie is our primary investment and flagship ecosystem, but Floyet also operates ClassTie (education & tuition management), Livonomi (personal finance), YoungMenu (food businesses), DevaPatha (temples), and Onebest (online gift store).",
+        "GymTie is our primary investment and flagship ecosystem, but Floyet also operates ClassTie (education & tuition management), Livonomi (personal finance), YoungMenu (food businesses), DevaPatha (temples), ServTie (service businesses), CureTie (clinics and healthcare), and Onebest (online gift store).",
     },
     {
       question: "How can I get started with YoungMenu?",
@@ -39,6 +39,16 @@ const FAQPage = () => {
       question: "What is DevaPatha?",
       answer:
         "DevaPatha is Floyet's complete temple management platform. DevaPatha Manager helps temples manage operations, while the DevaPatha app helps devotees connect with temples and Hindu spiritual services.",
+    },
+    {
+      question: "What is ServTie?",
+      answer:
+        "ServTie is Floyet's software for service businesses such as car washes, cleaning companies, and AC service, currently in beta. It covers bookings, jobs, staff, GST bills, payments, and stock in one app. Visit servtie.com to learn more.",
+    },
+    {
+      question: "What is CureTie?",
+      answer:
+        "CureTie is Floyet's software for clinics, labs, pharmacies, and hospitals, currently in beta. It brings appointments, live tokens, patient records, prescriptions, lab reports, stock, and billing into one app, and you switch on only the modules you need. Visit curetie.com to learn more.",
     },
     {
       question: "What is Livonomi?",

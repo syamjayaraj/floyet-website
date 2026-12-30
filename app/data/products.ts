@@ -93,6 +93,29 @@ export const products: ProductItem[] = [
     media: { showcase: "/assets/devapatha/devapatha.png" },
   },
   {
+    id: "servtie",
+    name: "ServTie",
+    href: "https://servtie.com",
+    description:
+      "Bookings, jobs, staff, GST bills, and payments for car washes, cleaning, AC service, and other service businesses",
+    tagline: "Service business software",
+    logo: "/assets/logo/servtie.png",
+    accent: "blue",
+    highlights: ["Bookings & jobs", "Staff app", "GST bills & payments"],
+    media: { showcase: "/assets/servtie/servtie.png" },
+  },
+  {
+    id: "curetie",
+    name: "CureTie",
+    href: "https://curetie.com",
+    description: "One app to run a clinic, lab, pharmacy, or hospital, from the first token to the final bill",
+    tagline: "Healthcare platform",
+    logo: "/assets/logo/curetie.png",
+    accent: "green",
+    highlights: ["Appointments & live tokens", "Prescriptions & lab reports", "Stock & billing"],
+    media: { showcase: "/assets/curetie/curetie.png" },
+  },
+  {
     id: "onebest",
     name: "Onebest",
     href: "https://onebest.in",
@@ -116,8 +139,8 @@ export const flagshipProduct = products.find((p) => p.flagship)!;
 export const companionProducts = products.filter((p) => !p.flagship);
 
 export const PRODUCT_NAMES =
-  "GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest";
+  "GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest";
 
-export const BETA_PRODUCT_IDS = new Set(["youngmenu"]);
+export const BETA_PRODUCT_IDS = new Set(["youngmenu", "servtie", "curetie"]);
 
 export const isBetaProduct = (id: string) => BETA_PRODUCT_IDS.has(id);

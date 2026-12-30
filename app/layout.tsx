@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Floyet",
   },
   description:
-    "Floyet Labs builds focused software across fitness, education, food, temples, finance, and retail — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest.",
+    "Floyet Labs builds focused software across fitness, education, healthcare, service businesses, food, temples, finance, and retail — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest.",
   keywords: [
     "Floyet",
     "digital products",
@@ -39,6 +39,11 @@ export const metadata: Metadata = {
     "DevaPatha",
     "temple management platform",
     "temple management software",
+    "ServTie",
+    "service business software",
+    "car wash software",
+    "CureTie",
+    "clinic management software",
     "Onebest",
     "software solutions India",
     "Kozhikode tech company",
@@ -55,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Floyet - Focused Digital Products for Real-World Impact",
     description:
-      "Floyet Labs builds focused software across fitness, education, food, temples, finance, and retail — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest.",
+      "Floyet Labs builds focused software across fitness, education, healthcare, service businesses, food, temples, finance, and retail — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest.",
     type: "website",
     url: "https://floyet.com",
     siteName: "Floyet",
@@ -74,7 +79,7 @@ export const metadata: Metadata = {
     site: "@floyet",
     title: "Floyet - Focused Digital Products for Real-World Impact",
     description:
-      "Focused digital products from Floyet Labs — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, and Onebest.",
+      "Focused digital products from Floyet Labs — GymTie, ClassTie, Livonomi, YoungMenu, DevaPatha, ServTie, CureTie, and Onebest.",
     images: ["/logo.png"],
   },
   icons: {
@@ -116,7 +121,7 @@ const jsonLd = {
         url: "https://floyet.com/logo.png",
       },
       description:
-        "Floyet Labs builds focused software across fitness, education, food, temples, finance, and retail.",
+        "Floyet Labs builds focused software across fitness, education, healthcare, service businesses, food, temples, finance, and retail.",
       foundingDate: "2018",
       address: {
         "@type": "PostalAddress",
@@ -252,8 +257,30 @@ const jsonLd = {
             "Temple management platform for temple operations and devotee engagement.",
         },
         {
-          "@type": "Store",
+          "@type": "SoftwareApplication",
           position: 6,
+          name: "ServTie",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web, Android, iOS",
+          url: "https://servtie.com",
+          image: "https://floyet.com/assets/logo/servtie.png",
+          description:
+            "Software for service businesses to manage bookings, jobs, staff, GST bills, and payments.",
+        },
+        {
+          "@type": "SoftwareApplication",
+          position: 7,
+          name: "CureTie",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web, Android, iOS",
+          url: "https://curetie.com",
+          image: "https://floyet.com/assets/logo/curetie.png",
+          description:
+            "Clinic, lab, pharmacy, and hospital software for appointments, patient records, prescriptions, stock, and billing.",
+        },
+        {
+          "@type": "Store",
+          position: 8,
           name: "Onebest Gifts",
           url: "https://onebest.in",
           description: "Online gift store with curated picks for every occasion.",

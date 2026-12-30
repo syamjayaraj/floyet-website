@@ -66,6 +66,18 @@ const StatusPage = async () => {
       comingSoon: false,
     },
     {
+      name: "ServTie",
+      key: "ServTie",
+      statusOn: statusData?.ServTie,
+      comingSoon: false,
+    },
+    {
+      name: "CureTie",
+      key: "CureTie",
+      statusOn: statusData?.CureTie,
+      comingSoon: false,
+    },
+    {
       name: "Onebest",
       key: "Onebest",
       statusOn: statusData?.Onebest,

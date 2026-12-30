@@ -27,7 +27,7 @@ const ProductTeasers = () => {
             Additional product lines, same engineering discipline.
           </h2>
           <p className="products-subhead">
-            Beyond GymTie, we build focused software for education, food businesses,
+            Beyond GymTie, we build focused software for education, healthcare, service businesses, food businesses,
             temples, personal finance, and retail — each designed for a specific
             real-world workflow.
           </p>

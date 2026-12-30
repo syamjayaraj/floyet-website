@@ -35,6 +35,16 @@ const Footer = () => {
           href: "https://devapatha.com",
           external: true,
         },
+        {
+          label: `ServTie${isBetaProduct("servtie") ? " (Beta)" : ""}`,
+          href: "https://servtie.com",
+          external: true,
+        },
+        {
+          label: `CureTie${isBetaProduct("curetie") ? " (Beta)" : ""}`,
+          href: "https://curetie.com",
+          external: true,
+        },
         { label: "Onebest", href: "https://onebest.in", external: true },
       ],
     },
@@ -110,7 +120,7 @@ const Footer = () => {
             </Link>
             <p>
               Floyet builds focused digital products across fitness, education,
-              food, temples, finance, and retail.
+              healthcare, service businesses, food, temples, finance, and retail.
             </p>
             <div className="fx-footer-social">
               {socialLinks.map((social) => (

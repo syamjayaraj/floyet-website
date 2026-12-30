@@ -8,6 +8,8 @@ const DEFAULT_STATUS = {
   YoungMenu: true,
   DevaPatha: true,
   Livonomi: true,
+  ServTie: true,
+  CureTie: true,
   Onebest: true,
   cloud: true,
 };

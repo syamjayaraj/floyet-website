@@ -122,7 +122,7 @@ const Hero = () => {
             <i className="bi bi-people" aria-hidden="true" /> 1L+ end users
           </div>
           <div className="fx-chip fx-chip--c">
-            <i className="bi bi-grid" aria-hidden="true" /> 6 product lines
+            <i className="bi bi-grid" aria-hidden="true" /> {products.length} product lines
           </div>
         </div>
       </div>
