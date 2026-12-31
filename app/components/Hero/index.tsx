@@ -11,6 +11,8 @@ const HERO_LINKS = {
   institute: { href: productHref("classtie"), product: "ClassTie" },
   restaurant: { href: productHref("youngmenu"), product: "YoungMenu" },
   temple: { href: productHref("devapatha"), product: "DevaPatha" },
+  clinic: { href: productHref("curetie"), product: "CureTie" },
+  service: { href: productHref("servtie"), product: "ServTie" },
   finance: { href: productHref("livonomi"), product: "Livonomi" },
   health: { href: "https://gymtie.com/gymtie-fit", product: "GymTie Fit" },
 } as const;
@@ -81,8 +83,10 @@ const Hero = () => {
         <p className="fx-hero-sub fx-reveal fx-fade" style={{ transitionDelay: ".25s" }}>
           Everything to run your <HeroLink id="gym">gym</HeroLink>,{" "}
           <HeroLink id="institute">institute</HeroLink>,{" "}
-          <HeroLink id="restaurant">restaurant</HeroLink> or{" "}
-          <HeroLink id="temple">temple</HeroLink>. Plus{" "}
+          <HeroLink id="restaurant">restaurant</HeroLink>,{" "}
+          <HeroLink id="temple">temple</HeroLink>,{" "}
+          <HeroLink id="clinic">clinic</HeroLink> or{" "}
+          <HeroLink id="service">service business</HeroLink>. Plus{" "}
           <HeroLink id="finance">finance</HeroLink> and{" "}
           <HeroLink id="health">health</HeroLink> tools for individuals.
         </p>
